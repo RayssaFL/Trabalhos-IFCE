@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Poké Ficha</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        #cor{
+            background: linear-gradient(rgb(243, 25, 239), rgb(205, 69, 255));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #corazul{
+             color: #3b5998;
+        }
+        #corverde{
+            background: linear-gradient(rgb(123, 123, 240), rgb(24, 168, 125));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #verified{
+            color:#4141e0;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+
+
+    <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+        <div class="container-fluid d-flex justify-content-between">
+            <div class="container-fluid d-flex justify-content-between">
+            <img src="https://cdn.icon-icons.com/icons2/2429/PNG/512/facebook_logo_icon_147291.png" height="32" alt="">
+            <input class="form-control me-3 " type="search" placeholder="Search" aria-label="Search">
+            </div>
+            <div class="container-fluid d-flex justify-content-center">
+                <div>
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item">
+                          <a class="nav-link active" aria-current="page" href="#"><i class="bi bi-house-door-fill"></i></a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#"><i class="bi bi-play-btn-fill"></i></a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#"><i class="bi bi-shop"></i></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"><i class="bi bi-people-fill"></i></a>
+                          </li>
+                          <li class="nav-item">
+                            <a class="nav-link" href="#"><i class="bi bi-controller"></i></a>
+                          </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container-fluid d-flex justify-content-end">
+                <button type="button" class="rounded-circle btn btn-light"><i class="bi bi-list"></i></button>
+                <button type="button" class="rounded-circle btn btn-light"><i class="bi bi-messenger"></i></button>
+                <button type="button" class="rounded-circle btn btn-light position-relative">
+                    <i class="bi bi-bell-fill"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                      91+
+                      <span class="visually-hidden"></span>
+                    </span>
+                  </button>
+                  <button type="button" class="rounded-circle btn btn-light position-relative">
+                    <img class="rounded-circle object-fit-cover " src="https://i1.sndcdn.com/artworks-byFBsnEo7TMq0l1y-AqTfKw-t500x500.jpg"  height="28" width="28" alt=""/>
+                    <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
+                      <span class="visually-hidden"></span>
+                    </span>
+                  </button>
+
+            </div>
+        </div>
+    </nav>
+    <div class="container pt-3"></div>
+
+    <script type="text/babel">
+
+        /// Capturar o elemento em que será renderizado o componente
+        const container = document.querySelector(".container");
+
+        /// Vincular o componete à tag
+        ReactDOM.createRoot(
+            container // tag para renderizar o componente
+        ).render(<App />); // o Componente a ser renderizado
+
+        function MenuLateral() {
+            return (
+                <>
+                <div className="container">
+                    <div className="d-flex justify-content-between"></div>
+                    <div class="list-group">
+                        <a href="#" className="list-group-item list-group-item-action"><img className="rounded-circle object-fit-cover " height="32" src="https://i1.sndcdn.com/artworks-byFBsnEo7TMq0l1y-AqTfKw-t500x500.jpg" alt=""/> Nausicaä</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-people-fill " id="corverde"></i> Amigos</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-clock " id="corazul"></i> Lembranças</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-bookmark-fill" id="cor"></i> Salvos</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-people " id="corazul"></i> Grupos</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-play-btn-fill" id="corverde"></i> Vídeo</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-shop" id="corazul"></i> Marketplace</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-image-fill" id="corazul"></i> Atividade recente de anúncios</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-heart-fill text-danger"></i> Campanhas de arrecadação de fundos</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-megaphone-fill " id="corazul"></i> Central de Anúncios</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-cloud-sun text-warning"></i> Clima: Central de Informações</a>
+                        <a href="#" className="list-group-item list-group-item-action"><i className="bi bi-droplet-fill text-danger"></i> Doações de Sangue</a>
+                        
+                    </div>
+                </div>
+                </>
+            );
+        }
+
+        function LinhaDoTempo() {
+            return (
+                <>
+                <div className="container">
+                    <div className="card border-dark mb-3">
+                        <div className="card-header bg-transparent border-dark d-flex justify-content-between ">
+
+                            <div className="d-flex justify-content-start">
+                                <img  className="rounded-circle object-fit-cover" height="64" width="64"  src="https://images.crunchbase.com/image/upload/c_lpad,h_170,w_170,f_auto,b_white,q_auto:eco,dpr_1/v1487979358/ninn2mmmdqw1mzsiazca.png" alt=""/>
+                                
+                                <div className="d-flex-align-items-center">
+                                    <p className="px-2">
+                                        <strong>Studio Ghibli Official <i className="bi bi-patch-check-fill"id="verified"></i></strong>
+                                    <br /> 21 . <i className="bi bi-globe-americas"></i> 
+
+                                    </p>
+
+                                </div>
+                            </div>
+                            <div>
+                                <button type="button" className="btn btn-light"><i className="bi bi-three-dots"></i></button>
+                                <button type="button" className="btn btn-light"><i className="bi bi-x"></i></button>
+                            </div>
+                            
+                        </div>
+                        <div className="card-body text">
+                        <h5 className="card-title">Nausicaä do Vale do Vento</h5>
+                        <p className="card-text">Mil anos se passaram desde o colapso da civilização industrializada. Uma selva tóxica agora se espalha, ameaçando a sobrevivência dos últimos seres da raça humana.
+                        </p>
+                            <div className="container-fluid d-flex justify-content-between">
+                                <img src="https://static.wixstatic.com/media/4d0333_f87d3f5cdb4d4338a98db3e9387bc81e~mv2.jpg/v1/fill/w_640,h_426,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/4d0333_f87d3f5cdb4d4338a98db3e9387bc81e~mv2.jpg" height="205" width="287" alt=""/>
+                                <img src="https://img.cinematoday.jp/a/T0006442/_size_640x/_v_1600433100/main.jpg" height="205" width="264" alt=""/>
+
+                            </div>
+                        <div className="d-flex justify-content-between">
+                                <div>
+                                <i className="bi bi-hand-thumbs-up-fill text-primary"></i>
+                                <i className="bi bi-heart-fill text-danger"></i> 10.579
+                            </div>
+                            <div>
+                                4.567 <i className="bi bi-chat-left"></i>
+
+                                2.550 <i className="bi bi-share"></i>
+                            </div>
+                        </div>
+                        </div>
+                        <div className="card-footer bg-transparent border-dark d-flex justify-content-center" >
+                            <button type="button" className="btn" data-bs-toggle="button"><i className="bi bi-hand-thumbs-up"> Curtir </i></button>
+                            <button type="button" className="btn" data-bs-toggle="button"><i className="bi bi-chat-left"></i> Comentar </button>
+                            <button type="button" className="btn" data-bs-toggle="button"><i className="bi bi-share"></i> Compartilhar </button>
+                        </div>
+                    </div>
+                </div>
+                <div className="container">
+                    <div className="card border-dark mb-3">
+                        <div className="card-header bg-transparent border-dark d-flex justify-content-between ">
+
+                            <div className="d-flex justify-content-start">
+                                <img  className="rounded-circle object-fit-cover" height="64" width="64"  src="https://cdns-images.dzcdn.net/images/artist/4c1ab02252b28895c8e1d274277bd92e/264x264.jpg" alt=""/>
+                                
+                                <div className="d-flex-align-items-center">
+                                    <p className="px-2">
+                                        <strong>Fãs do Freddie</strong>
+                                    <br /> 12 . <i className="bi bi-globe-americas"></i> 
+
+                                    </p>
+
+                                </div>
+                            </div>
+                            <div>
+                                <button type="button" className="btn btn-light"><i className="bi bi-three-dots"></i></button>
+                                <button type="button" className="btn btn-light"><i className="bi bi-x"></i></button>
+                            </div>
+                            
+                        </div>
+                        <div className="card-body text">
+                        <h5 className="card-title">Eu te amo Freddie Mercury!</h5>
+                        <p className="card-text">
+                            <p>You will remember when this is blown over</p>
+                            <p>And everything's all by the way (ooh, yeah)</p>
+                            <p>When I grow older, I will be there at your side (ooh)</p>
+                            <p>To remind you how I still love you (I still love you)</p>        
+                        </p>
+                            <div className="container-fluid d-flex justify-content-between">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/sUJkCXE4sAA?si=hQf-CcF1nBI7rLhL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        <div className="d-flex justify-content-between">
+                                <div>
+                                <i className="bi bi-hand-thumbs-up-fill text-primary"></i>
+                                <i className="bi bi-heart-fill text-danger"></i> 1.120.012
+                            </div>
+                            <div>
+                                100.008 <i className="bi bi-chat-left"></i>
+
+                                121.227 <i className="bi bi-share"></i>
+                            </div>
+                        </div>
+                        </div>
+                        <div className="card-footer bg-transparent border-dark d-flex justify-content-center" >
+                            <button type="button" className="btn" data-bs-toggle="button"><i className="bi bi-hand-thumbs-up"> Curtir </i></button>
+                            <button type="button" className="btn" data-bs-toggle="button"><i className="bi bi-chat-left"></i> Comentar </button>
+                            <button type="button" className="btn" data-bs-toggle="button"><i className="bi bi-share"></i> Compartilhar </button>
+                        </div>
+                    </div>
+                </div>
+                </>
+            );
+        }
+
+        function BatePapo() {
+            return (
+                <>
+                <div className="container">
+                    <div className="d-flex justify-content-between">
+                        <div><strong>Contatos</strong></div>
+                        <div className="p-2">
+                            <button type="button" className="btn btn-light"><i className="bi bi-search"></i></button>
+                            <button type="button" className="btn btn-light"><i className="bi bi-three-dots"></i></button>
+                        </div>
+                    </div>
+                    <div className="list-group">
+                        <a href="#" className="list-group-item list-group-item-action"><img  className="rounded-circle object-fit-cover " height="32" src="https://i1.sndcdn.com/artworks-byFBsnEo7TMq0l1y-AqTfKw-t500x500.jpg" alt=""/> Nausicaä</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/originals/e2/dd/ad/e2ddad880a6e43f3ab4557a2e0bdc0ff.jpg" alt=""/> Kiki</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/236x/6b/2e/46/6b2e461bd31256a3dd49c40c42f51482.jpg" alt=""/> Chihiro</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/1200x/e6/2f/47/e62f47f063d6f2c56c93868d5c43eaac.jpg" alt=""/> Marnie</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/736x/b8/81/be/b881be57915c0cc7d0e70410bd73066b.jpg" alt=""/> Shizuku</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/1200x/0b/eb/0f/0beb0f6a882308bbde03f6436a680674.jpg" alt=""/> Sophie</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/originals/53/b9/ea/53b9ea1bc22bd0ee6c98e6ba662df096.jpg" alt=""/> Arrietty</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/736x/16/9d/a5/169da531a62078b2be6fa815da101942.jpg" alt=""/> Ponyo</a>
+                        <a href="#" className="list-group-item list-group-item-action"><img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/280x280_RS/f3/41/67/f3416742a8e91640b64a76ad788bd476.jpg" alt=""/> Shrek</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/originals/11/b1/e1/11b1e13d69b0ebf37817720aec163855.jpg" alt=""/> Jade Passarinha</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://pbs.twimg.com/profile_images/1235544907739250688/W_T0DOOh_400x400.jpg" alt=""/> Amy</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/736x/59/c3/14/59c3148323513991eaa5dff8dcab61cb.jpg" alt=""/> Laninha</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/736x/e0/c4/3e/e0c43e827fe38706d0936053c59e0570.jpg" alt=""/> Jujuba</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/474x/f2/2b/91/f22b9101676f65a4e7926ac40d45621c.jpg" alt=""/> Marceline</a>
+                        <a href="#" className="list-group-item list-group-item-action"> <img  className="rounded-circle object-fit-cover " height="32" src="https://i.pinimg.com/1200x/c2/4e/7c/c24e7c9c2a3067603f826f6afb064220.jpg" alt=""/> Shera</a>
+
+                    </div>
+                </div>
+                </>
+            );
+        }
+
+        /// Definição do componente App
+        function App() {
+
+            return (
+                <>
+                    <div className="row">
+                        <div className="col">
+                            <MenuLateral />
+                        </div>
+                        <div className="col-6">
+                            <LinhaDoTempo />
+                        </div>
+                        <div className="col">
+                            <BatePapo />
+                        </div>
+                    </div>
+                </>
+            );
+        }
+    </script>
+</body>
+
+</html>
